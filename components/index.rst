@@ -843,6 +843,7 @@ Fan Components
     Binary Fan, components/fan/binary, fan.svg, dark-invert
     H-bridge Fan, components/fan/hbridge, fan.svg, dark-invert
     Speed Fan, components/fan/speed, fan.svg, dark-invert
+    Proflame 2 Fan, components/fan/proflame2, sit.svg
     Tuya Fan, components/fan/tuya, tuya.png
 
 Home Assistant Components
@@ -879,6 +880,7 @@ Light Components
     LVGL widget, components/light/lvgl, lvgl_c_lig.png
     Monochromatic Light, components/light/monochromatic, brightness-medium.svg, dark-invert
     NeoPixelBus Light, components/light/neopixelbus, color_lens.svg, dark-invert
+    Proflame 2 Flame and Light, components/light/proflame2, sit.svg
     RGB Light, components/light/rgb, rgb.png
     RGBCT Light, components/light/rgbct, rgbw.png
     RGBW Light, components/light/rgbw, rgbw.png
@@ -1006,6 +1008,7 @@ Switch Components
     LVGL Widget, components/switch/lvgl, lvgl_c_swi.png
     Modbus Switch, components/switch/modbus_controller, modbus.png
     Nextion Switch, components/switch/nextion, nextion.jpg
+    Proflame 2 Switch, components/switch/proflame2, sit.svg
     Restart Switch, components/switch/restart, restart.svg, dark-invert
     Safe Mode Switch, components/switch/safe_mode, restart-alert.svg, dark-invert
     Shutdown Switch, components/switch/shutdown, power_settings.svg, dark-invert
@@ -1107,6 +1110,7 @@ Miscellaneous Components
     GPS, components/gps, crosshairs-gps.svg, dark-invert
     Grow Fingerprint Reader, components/fingerprint_grow, fingerprint.svg, dark-invert
     Modbus Controller, components/modbus_controller, modbus.png
+    Proflame 2 IFC, components/proflame2, sit.svg
     Sprinkler, components/sprinkler, sprinkler-variant.svg, dark-invert
     Status LED, components/status_led, led-on.svg, dark-invert
     Sun, components/sun, weather-sunny.svg, dark-invert
