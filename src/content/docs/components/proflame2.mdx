@@ -1,0 +1,109 @@
+---
+description: "Instructions for controlling SIT Proflame 2 gas fireplaces in ESPHome."
+title: "SIT Proflame 2 Fireplace"
+---
+
+The `proflame2` component controls a gas fireplace with a SIT Proflame 2 integrated fireplace controller (IFC)
+over its [UART](/components/uart/) diagnostic port. It sets the flame height, night light, comfort fan, auxiliary
+output, split flow (second burner) and continuous pilot, and shows the state the IFC reports.
+
+The IFC accepts commands from only one controller at a time. When a remote or another app takes control, ESPHome
+keeps showing the last known state and ignores changes until it gets control back, which the
+`control_state` binary sensor shows.
+
+## Wiring
+
+The diagnostic port is the 4-pin JST XH connector labelled **X0A**, with the pins 3.3V, TX, RX and GND. The dot on
+the IFC label marks GND. Connect TX and RX of the IFC to RX and TX of the ESP, and GND to GND.
+
+> [!CAUTION]
+> Never connect 5V to any pin of the IFC; it can damage it. Ready-made Grove to XH-4P cables often have a different
+> pinout, so check every cable before connecting it.
+
+## Configuration
+
+```yaml
+# Example configuration entry
+proflame2:
+
+light:
+  - platform: proflame2
+    flame:
+      name: "Flame"
+    light:
+      name: "Night Light"
+
+fan:
+  - platform: proflame2
+    name: "Comfort Fan"
+
+switch:
+  - platform: proflame2
+    aux:
+      name: "Aux"
+    split_flow:
+      name: "Split Flow"
+    pilot_light:
+      name: "Continuous Pilot"
+
+binary_sensor:
+  - platform: proflame2
+    control_state:
+      name: "Control State"
+```
+
+The component needs a [UART bus](/components/uart/) at 9600 baud, 8 data bits, no parity and 1 stop bit.
+
+The fireplace turns on when the flame, night light, fan, aux or split flow is turned on, and off when all of them
+are off. The continuous pilot does not turn it on.
+
+## Proflame 2 Component
+
+- **id** (*Optional*, [ID](/guides/configuration-types/#id)): Manually specify the ID used to reference this hub from
+  the platforms.
+- **uart_id** (*Optional*, [ID](/guides/configuration-types/#id)): The ID of the [UART bus](/components/uart/). The
+  bus must use 9600 baud, 8 data bits, no parity and 1 stop bit.
+- **update_interval** (*Optional*, [Time](/guides/configuration-types/#time)): How often to read the state and check
+  for control. Default: `1s`.
+
+## Light
+
+The flame height and the night light each have 6 levels, which a brightness from 1% to 100% maps onto. Off is
+level 0. All options from [Light](/components/light/#config-light).
+
+- **proflame2_id** (*Optional*, [ID](/guides/configuration-types/#id)): The ID of the `proflame2` hub. Required when
+  more than one hub is configured.
+- **flame** (*Optional*): The flame height.
+- **light** (*Optional*): The night light.
+
+`gamma_correct` must be `1.0` and `default_transition_length` must be `0s`, which are their defaults here, so that
+each brightness step maps to one level.
+
+## Fan
+
+The comfort fan, with 6 speeds. It keeps its last speed when turned off. All options from
+[Fan](/components/fan/#config-fan).
+
+- **proflame2_id** (*Optional*, [ID](/guides/configuration-types/#id)): The ID of the `proflame2` hub.
+
+## Switch
+
+All options from [Switch](/components/switch/#config-switch).
+
+- **proflame2_id** (*Optional*, [ID](/guides/configuration-types/#id)): The ID of the `proflame2` hub.
+- **aux** (*Optional*): The auxiliary output of the IFC.
+- **split_flow** (*Optional*): The second burner.
+- **pilot_light** (*Optional*): Keeps the pilot burning while the fireplace is off. When off, the pilot only burns
+  while the fireplace is on.
+
+## Binary Sensor
+
+All options from [Binary Sensor](/components/binary_sensor/).
+
+- **proflame2_id** (*Optional*, [ID](/guides/configuration-types/#id)): The ID of the `proflame2` hub.
+- **control_state** (*Optional*): On while ESPHome has control of the fireplace, off while a remote or another app
+  has it.
+
+## See Also
+
+- [Proflame 2 protocol notes](https://bonaparte.readthedocs.io/en/latest/system_information.html)
